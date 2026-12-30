@@ -4,7 +4,7 @@ const YEKPAY_VERIFY = "https://api.ypsapi.com/api/sandbox/verify";
 
 async function handleCallback(request: Request) {
   const merchantId = process.env.YEKPAY_MERCHANT_ID;
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  const appUrl = process.env.APP_URL;
   if (!merchantId || !appUrl) return NextResponse.json({ error: "Payment verification is not configured." }, { status: 503 });
 
   let values: URLSearchParams;

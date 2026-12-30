@@ -21,7 +21,7 @@ Copy the example environment file and add your sandbox merchant ID:
 cp .env.example .env.local
 ```
 
-Set `YEKPAY_MERCHANT_ID`, `YEKPAY_CALLBACK_URL`, and `NEXT_PUBLIC_APP_URL`. The callback URL must be reachable by Yekpay. For local callback testing, use a public HTTPS tunnel and set the callback URL to that public address. Never commit `.env.local` or share the merchant ID publicly.
+Set `YEKPAY_MERCHANT_ID`, `YEKPAY_CALLBACK_URL`, and `APP_URL`. These values are read only by server routes. The callback URL must be reachable by Yekpay. For local callback testing, use a public HTTPS tunnel and set both URLs to that public address. Never commit `.env.local` or share the merchant ID publicly.
 
 The sandbox documentation lists these test cards:
 
