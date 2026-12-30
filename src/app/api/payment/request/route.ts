@@ -47,7 +47,9 @@ export async function POST(request: Request) {
       country: String(customer.country).trim(),
       city: String(customer.city).trim(),
       amount: total.toFixed(2),
-      orderNumber: `FORMA-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`,
+      // Yekpay examples use numeric order numbers. Keep the value numeric and
+      // unique per request; the random suffix avoids same-millisecond collisions.
+      orderNumber: String(Date.now() * 1000 + Math.floor(Math.random() * 1000)),
       callback,
       description: cart.map(({ product, quantity }) => `${quantity}x ${product.name}`).join(", ").slice(0, 250),
     });
