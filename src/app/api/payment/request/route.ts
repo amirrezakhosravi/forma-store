@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { randomInt } from "node:crypto";
 import { products } from "@/lib/products";
 
 const YEKPAY_REQUEST = "https://api.ypsapi.com/api/sandbox/request";
@@ -47,9 +48,9 @@ export async function POST(request: Request) {
       country: String(customer.country).trim(),
       city: String(customer.city).trim(),
       amount: total.toFixed(2),
-      // Yekpay examples use numeric order numbers. Keep the value numeric and
-      // unique per request; the random suffix avoids same-millisecond collisions.
-      orderNumber: String(Date.now() * 1000 + Math.floor(Math.random() * 1000)),
+      // Yekpay examples use short numeric order numbers. A random 10-digit
+      // value avoids the gateway truncating a longer ID and seeing duplicates.
+      orderNumber: String(randomInt(1_000_000_000, 10_000_000_000)),
       callback,
       description: cart.map(({ product, quantity }) => `${quantity}x ${product.name}`).join(", ").slice(0, 250),
     });
