@@ -12,6 +12,7 @@ async function handleCallback(request: Request) {
   else values = new URL(request.url).searchParams;
 
   const authority = values.get("Authority") || values.get("authority") || "";
+  const providerStatus = values.get("success") || values.get("Status") || values.get("status") || "";
   const resultUrl = new URL("/payment/result", appUrl);
   if (!authority) {
     resultUrl.searchParams.set("status", "error");
@@ -21,6 +22,14 @@ async function handleCallback(request: Request) {
   if (!/^[a-zA-Z0-9_-]{4,160}$/.test(authority)) {
     resultUrl.searchParams.set("status", "error");
     resultUrl.searchParams.set("message", "The payment reference was invalid.");
+    return NextResponse.redirect(resultUrl);
+  }
+
+  // Yekpay may return success=0 and an error description for a failed attempt.
+  // Do not call verify or render a success state for that callback.
+  if (providerStatus && !["1", "100", "success", "Success"].includes(providerStatus)) {
+    resultUrl.searchParams.set("status", "failed");
+    resultUrl.searchParams.set("message", values.get("description") || "Yekpay reported that the payment was not completed.");
     return NextResponse.redirect(resultUrl);
   }
 
