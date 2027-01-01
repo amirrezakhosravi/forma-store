@@ -101,9 +101,9 @@ export default function Home() {
       {searchOpen && <label className="stitch-search"><span>Search the collection</span><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try “desk” or “lamp”"/><button type="button" onClick={() => { setSearchOpen(false); setQuery(""); }}>Close</button></label>}
       <div className="stitch-product-grid">
         {filtered.map((product) => <article className="stitch-product-card" key={product.id}>
-          <div className="stitch-product-image"><ProductImage product={product}/></div>
+          <Link className="stitch-product-image" href={`/products/${product.id}`}><ProductImage product={product}/></Link>
           <p className="stitch-product-category">{product.category}</p>
-          <div className="stitch-product-title-row"><h3>{product.name}</h3><span>{formatPrice(product.price)}</span></div>
+          <div className="stitch-product-title-row"><h3><Link href={`/products/${product.id}`}>{product.name}</Link></h3><span>{formatPrice(product.price)}</span></div>
           <button type="button" className="stitch-add-button" onClick={() => add(product)}>{addedId === product.id ? "Added to bag ✓" : "Add to bag"}</button>
         </article>)}
       </div>
